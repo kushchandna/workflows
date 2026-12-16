@@ -1,0 +1,38 @@
+[workflow]
+on_complete = """
+If every story in the current epic now has status `built`, push the epic branch and open a pull request against the default branch with `gh`. Put the build report in the PR body, and the running-instance URL from the UI tester if it reported one. Never merge the pull request.
+
+If any story in the epic is not yet built, do nothing.
+"""
+
+[[workflow.quick_lenses]]
+id = "ui-tester"
+name = "UI Tester"
+when = "the diff touches UI files: components, pages, templates, styles, or client-side scripts"
+instruction = """
+Launch the `ui-tester` subagent (defined in `{project-root}/.claude/agents/ui-tester.md`) with this prompt:
+
+Read `{plan_file}` for the acceptance criteria and intent, then the unified diff at `{diff_file}` for what changed in the UI.
+
+Start the app, then check the changed screens and flows for usability with Playwright. Save every screenshot under `{project-root}/_bmad-output/ui-tester/`.
+
+Report findings as a Markdown list only, with no severity or ranking. Each finding: the screen or flow, what goes wrong for the user, and the screenshot path that shows it.
+
+Do not modify code or tests. Leave the app running and end your report with its local URL.
+"""
+
+[[workflow.thorough_lenses]]
+id = "ui-tester"
+name = "UI Tester"
+when = "the diff touches UI files: components, pages, templates, styles, or client-side scripts"
+instruction = """
+Launch the `ui-tester` subagent (defined in `{project-root}/.claude/agents/ui-tester.md`) with this prompt:
+
+Read `{plan_file}` for the acceptance criteria and intent, then the unified diff at `{diff_file}` for what changed in the UI.
+
+Start the app, then check the changed screens and flows for usability with Playwright. Save every screenshot under `{project-root}/_bmad-output/ui-tester/`.
+
+Report findings as a Markdown list only, with no severity or ranking. Each finding: the screen or flow, what goes wrong for the user, and the screenshot path that shows it.
+
+Do not modify code or tests. Leave the app running and end your report with its local URL.
+"""

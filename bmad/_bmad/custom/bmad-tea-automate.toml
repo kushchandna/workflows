@@ -1,0 +1,9 @@
+[workflow.red]
+activation_steps_prepend = [
+  "Run `echo \"$BMAD_ACCEPTANCE_AUTHOR\"`. If it does not print 1, stop and tell the user to restart Claude Code with `BMAD_ACCEPTANCE_AUTHOR=1 claude`, because the acceptance test folder is locked otherwise.",
+]
+persistent_facts = [
+  "Write acceptance tests under `tests/acceptance/` in the code repository.",
+  "Work only from the story file and the epic architecture. Do not read the implementation source, so the tests stay blind to it.",
+  "Every acceptance test must fail before the story is built.",
+]

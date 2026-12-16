@@ -1,0 +1,9 @@
+[[rules]]
+id = "kush-standing-rules"
+match = "bmad-*"
+
+[rules.workflow]
+persistent_facts = ["file:{project-root}/RULES.md"]
+
+[rules.agent]
+persistent_facts = ["file:{project-root}/RULES.md"]

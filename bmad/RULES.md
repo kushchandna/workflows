@@ -21,6 +21,7 @@ Every BMAD skill loads this file through `_bmad/custom/rules.toml`.
 
 - Never weaken, skip or delete a test to make it pass. Fix the code, or stop and report.
 - The dev agent never edits acceptance tests under `tests/acceptance/`. The Test Architect writes them from the story before the code exists. If one looks wrong, stop and report it. A Claude Code hook enforces this.
+- The one change the dev agent makes there: when building a story, remove `.skip` from that story's acceptance tests (`test.skip(` becomes `test(`) and change nothing else, then make them pass.
 
 ## Questions during implementation
 

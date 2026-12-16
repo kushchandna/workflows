@@ -9,8 +9,8 @@ Large work (several components or milestones), run with BMAD. A milestone is a B
 | 5 | Pick the tier | Sofia sizes it: story, epic or initiative | |
 | 6 | Split into milestones | `/bmad-agent-po slice the initiative into epics` (say epic 1 is the MVP) | |
 | 7 | Plan the milestone | `/bmad-agent-po refine epic <n>, then plan its stories` | Approve the stories (for epic 1, with the split) |
-| 8 | Write acceptance tests | Start with `BMAD_ACCEPTANCE_AUTHOR=1 claude`, then `/bmad-tea-automate` in red mode for the story, given only the story file and architecture | |
-| 9 | Implement | `/bmad-build <n>.1` for the first story, then `/bmad-agent-dev run the ready stories in this epic unattended` | |
+| 8 | Write acceptance tests | Once per project first: `/bmad-tea-framework` to set up the test framework. Then start with `BMAD_ACCEPTANCE_AUTHOR=1 claude` and run `/bmad-tea-automate` in red mode for each story, given only the story file and architecture. Tests land as skipped scaffolds | Approve the test dependencies |
+| 9 | Implement | `/bmad-build <n>.1` for the first story, then `/bmad-agent-dev run the ready stories in this epic unattended`. The build removes the story's test skips and makes them pass | |
 | 10 | Verify and debug | Built into each build; a run stops as `blocked` after 5 failed repair loops. Questions never stop it: the agent decides on a new branch and keeps going | Unblock |
 | 11 | Usability check | The UI Tester lens runs inside each build when the diff touches UI files | |
 | 12 | Review code and tests | Quick review runs in every build; run `/bmad-code-review thorough` on the epic branch before the PR | |

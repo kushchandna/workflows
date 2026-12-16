@@ -7,5 +7,5 @@ persistent_facts = [
   "file:{project-root}/RULES.md",
   "Write acceptance tests under `tests/acceptance/` in the code repository.",
   "Work only from the story file and the epic architecture. Do not read the implementation source, so the tests stay blind to it.",
-  "Every acceptance test must fail before the story is built.",
+  "Every acceptance test must fail before the story is built, once its `.skip` is removed.",
 ]

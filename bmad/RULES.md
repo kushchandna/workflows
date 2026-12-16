@@ -22,6 +22,9 @@ Every BMAD skill loads this file through `_bmad/custom/rules.toml`.
 - Never weaken, skip or delete a test to make it pass. Fix the code, or stop and report.
 - The dev agent never edits acceptance tests under `tests/acceptance/`. The Test Architect writes them from the story before the code exists. If one looks wrong, stop and report it. A Claude Code hook enforces this.
 
-## Escalation
+## Questions during implementation
 
-- A scope change, or any security or data risk, always stops the work and goes to a human.
+- Never stop to wait for an answer while implementing. This overrides any build step that would halt for a human, including `blocked` for an intent gap.
+- When a question comes up, create a new branch from the current commit, named `<current-branch>--<short-decision>`, make the decision yourself and keep implementing on that branch.
+- Record each decision in the build report and the milestone PR: the question, what you chose and why, the options you didn't take, and the branch it started from.
+- Flag a decision clearly in the report when it changes scope or carries a security or data risk.

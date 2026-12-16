@@ -11,10 +11,10 @@ Large work (several components or milestones), run with BMAD. A milestone is a B
 | 7 | Plan the milestone | `/bmad-agent-po refine epic <n>, then plan its stories` | Approve the stories (for epic 1, with the split) |
 | 8 | Write acceptance tests | Start with `BMAD_ACCEPTANCE_AUTHOR=1 claude`, then `/bmad-tea-automate` in red mode for the story, given only the story file and architecture | |
 | 9 | Implement | `/bmad-build <n>.1` for the first story, then `/bmad-agent-dev run the ready stories in this epic unattended` | |
-| 10 | Verify and debug | Built into each build; a run stops as `blocked` after 5 failed repair loops | Unblock |
+| 10 | Verify and debug | Built into each build; a run stops as `blocked` after 5 failed repair loops. Questions never stop it: the agent decides on a new branch and keeps going | Unblock |
 | 11 | Usability check | The UI Tester lens runs inside each build when the diff touches UI files | |
 | 12 | Review code and tests | Quick review runs in every build; run `/bmad-code-review thorough` on the epic branch before the PR | |
-| 13 | Milestone PR | The build's on_complete step pushes the epic branch and opens a PR once every story is built | Review and merge, then `/bmad-agent-po mark epic <n> stories done` |
+| 13 | Milestone PR | The build's on_complete step pushes the branch and opens a PR once every story is built, listing any decisions made on the way | Review and merge, then `/bmad-agent-po mark epic <n> stories done` |
 | 14 | Re-plan | `/bmad-retrospective` on the epic, then `/bmad-agent-po this changed, what now` | |
 | 15 | Repeat 7–14 | `/bmad-agent-po what's next?` | |
 | 16 | Wrap up | `/bmad-retrospective` on the last epic, then Sofia closes the initiative and reviews `deferred-work.md` | |

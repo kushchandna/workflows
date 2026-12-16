@@ -1,6 +1,6 @@
 [workflow]
 on_complete = """
-If every story in the current epic now has status `built`, push the epic branch and open a pull request against the default branch with `gh`. Put the build report in the PR body, and the running-instance URL from the UI tester if it reported one. Never merge the pull request.
+If every story in the current epic now has status `built`, push the current branch (the epic branch, or the latest decision branch made from it) and open a pull request against the default branch with `gh`. Put the build report in the PR body, with every decision made during implementation and the branch it started from, and the running-instance URL from the UI tester if it reported one. Never merge the pull request.
 
 If any story in the epic is not yet built, do nothing.
 """
